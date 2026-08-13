@@ -42,13 +42,21 @@
         height: 140px;
         border-radius: 50%;
         background: #ddd;
-        border: 2px dashed #aaa;
+        border: 2px solid #fff;
+        box-shadow: 0 0 0 1px #ddd;
         margin: 0 auto 16px;
         display: flex;
         align-items: center;
         justify-content: center;
         color: #888;
         font-size: 13px;
+        overflow: hidden;
+      }
+
+      .photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
       }
 
       header h1 {
@@ -142,6 +150,75 @@
           grid-template-columns: 1fr;
         }
       }
+
+      /* ---------- RESUME TAB ---------- */
+      .resume-section {
+        margin-bottom: 28px;
+      }
+      .resume-section:last-child {
+        margin-bottom: 0;
+      }
+      .resume-section h2 {
+        font-size: 17px;
+        color: #2c3e50;
+        border-bottom: 2px solid #2c3e50;
+        padding-bottom: 6px;
+        margin-bottom: 14px;
+      }
+      .resume-entry {
+        margin-bottom: 16px;
+      }
+      .resume-entry:last-child {
+        margin-bottom: 0;
+      }
+      .resume-entry-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+      }
+      .resume-entry-header h3 {
+        font-size: 15px;
+      }
+      .resume-entry-header span {
+        font-size: 13px;
+        color: #888;
+        white-space: nowrap;
+      }
+      .resume-entry .role {
+        font-size: 13px;
+        color: #555;
+        font-style: italic;
+        margin: 2px 0 6px;
+      }
+      .resume-entry ul {
+        padding-left: 18px;
+      }
+      .resume-entry ul li {
+        font-size: 14px;
+        color: #555;
+        margin-bottom: 4px;
+      }
+      .honors-list {
+        list-style: none;
+      }
+      .honors-list li {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 14px;
+        color: #555;
+        padding: 7px 0;
+        border-bottom: 1px solid #f0f0f0;
+      }
+      .honors-list li:last-child {
+        border-bottom: none;
+      }
+      .skills-line {
+        font-size: 14px;
+        color: #555;
+      }
     </style>
   </head>
 
@@ -152,7 +229,9 @@
          ============================================================ -->
       <header>
         <!-- Replace this div with <img src="your-photo.jpg" class="photo"> -->
-        <div class="photo">Photo</div>
+        <div class="photo">
+          <img src="photo.jpg" alt="Ziru Xu" />
+        </div>
 
         <h1>Ziru Xu</h1>
         <p>Actuarial Science · Data Analytics · Financial Risk Management</p>
@@ -167,6 +246,9 @@
         </button>
         <button class="tab-button" onclick="showTab('projects')">
           Projects
+        </button>
+        <button class="tab-button" onclick="showTab('resume')">
+          Resume
         </button>
       </div>
 
@@ -206,6 +288,238 @@
               <h3>Project Title</h3>
               <p>Short description of what you did and the tools you used.</p>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---------- TAB 3: RESUME ---------- -->
+      <div id="resume" class="tab-content">
+        <div class="panel">
+          <!-- EDUCATION -->
+          <div class="resume-section">
+            <h2>Education</h2>
+            <div class="resume-entry">
+              <div class="resume-entry-header">
+                <h3>Shanghai Lixin University of Accounting and Finance</h3>
+                <span>09/2022 – 06/2026</span>
+              </div>
+              <div class="role">
+                Bachelor of Science in Actuarial Science (expected 06/2026) ·
+                GPA 3.68/4.0
+              </div>
+            </div>
+            <div class="resume-entry">
+              <div class="resume-entry-header">
+                <h3>McGill University</h3>
+                <span>07/2026 – present</span>
+              </div>
+              <div class="role">Master of Management in Analytics</div>
+            </div>
+          </div>
+
+          <!-- RESEARCH -->
+          <div class="resume-section">
+            <h2>Research</h2>
+            <div class="resume-entry">
+              <div class="resume-entry-header">
+                <h3>
+                  "Blue Sky Mommy Shield": A Preliminary Study on Postpartum
+                  Depression Insurance
+                </h3>
+                <span>2024</span>
+              </div>
+              <div class="role">Position: Member</div>
+              <ul>
+                <li>
+                  Designed and distributed targeted questionnaires, issuing
+                  200 surveys and collecting 190 valid responses (95%
+                  effective rate) to ensure broad, representative data
+                </li>
+                <li>
+                  Conducted extensive literature research, reviewing over 100
+                  domestic and international publications on research
+                  trends, insurance product concepts, and mental health
+                  policy
+                </li>
+                <li>
+                  Participated in multi-stage team discussions to refine
+                  project logic and optimize solutions
+                </li>
+                <li>
+                  Co-authored "Postpartum Depression Insurance: Current
+                  Analysis and Innovative Development Pathways," accepted for
+                  publication in <em>Charming China</em> (ISSN 1673-0992) as
+                  second author, October 2024
+                </li>
+                <li>
+                  Contributed to the project proposal, which obtained
+                  municipal-level approval under the College Students'
+                  Innovation and Entrepreneurship Training Program
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- INTERNSHIP -->
+          <div class="resume-section">
+            <h2>Internship</h2>
+            <div class="resume-entry">
+              <div class="resume-entry-header">
+                <h3>PICC Property and Casualty Co., Ltd.</h3>
+                <span>07–08/2024</span>
+              </div>
+              <div class="role">Auto Insurance Actuarial Intern</div>
+              <ul>
+                <li>
+                  Supported the development of actuarial models for auto
+                  insurance products and performed cost analysis under both
+                  old and new regulatory frameworks
+                </li>
+                <li>
+                  Conducted in-depth analysis of actuarial reports and
+                  performed data processing with a strong emphasis on
+                  accuracy and methodological rigor
+                </li>
+                <li>
+                  Applied R and Python in constructing quantitative models,
+                  enhancing technical proficiency and structured
+                  problem-solving skills
+                </li>
+              </ul>
+            </div>
+            <div class="resume-entry">
+              <div class="resume-entry-header">
+                <h3>Huadian International Project Management Co., Ltd.</h3>
+                <span>07–08/2023</span>
+              </div>
+              <div class="role">Finance Department Intern</div>
+              <ul>
+                <li>
+                  Assisted in daily accounting operations, including document
+                  verification, invoice auditing, and reimbursement
+                  processing
+                </li>
+                <li>
+                  Utilized Excel extensively for data organization and
+                  analysis, improving technical efficiency and attention to
+                  detail
+                </li>
+              </ul>
+            </div>
+            <div class="resume-entry">
+              <div class="resume-entry-header">
+                <h3>Jinan Huaiyin Sub-branch, Agricultural Bank of China</h3>
+                <span>01–02/2023</span>
+              </div>
+              <div class="role">Front Desk & Teller Intern</div>
+              <ul>
+                <li>
+                  Managed customer inquiries and transaction processes in a
+                  high-traffic environment, improving client communication
+                  and multi-tasking under pressure
+                </li>
+                <li>
+                  Collaborated with team members to streamline service flow
+                  and resolve operational issues
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- ACTIVITIES -->
+          <div class="resume-section">
+            <h2>Activities</h2>
+            <div class="resume-entry">
+              <div class="resume-entry-header">
+                <h3>China International Import EXPO</h3>
+                <span>11/2024</span>
+              </div>
+              <div class="role">Volunteer</div>
+              <ul>
+                <li>
+                  Assisted in food service operations and provided on-site
+                  guidance to domestic and international attendees
+                </li>
+              </ul>
+            </div>
+            <div class="resume-entry">
+              <div class="resume-entry-header">
+                <h3>Department of Social Practice, Student Union, SLU</h3>
+                <span>09/2023 – 06/2024</span>
+              </div>
+              <div class="role">Leader</div>
+              <ul>
+                <li>
+                  Organized and led social practice activities including
+                  corporate visits and field surveys, giving students direct
+                  insight into real-world industry operations
+                </li>
+                <li>
+                  Assisted in founding the Financial Club and organized
+                  expert-led lecture series, facilitating academic-industry
+                  interaction
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- HONORS -->
+          <div class="resume-section">
+            <h2>Honors</h2>
+            <ul class="honors-list">
+              <li>
+                <span>Second Class Scholarship of SLU (Top 3%)</span>
+                <span>2023–2024</span>
+              </li>
+              <li>
+                <span>Outstanding Student of SLU</span>
+                <span>2023–2024</span>
+              </li>
+              <li>
+                <span>First Class Scholarship of SLU (Top 1%)</span>
+                <span>2022–2023</span>
+              </li>
+              <li>
+                <span>Outstanding Student Leader of SLU</span>
+                <span>2022–2023</span>
+              </li>
+              <li>
+                <span
+                  >Excellent Award, 15th China Forum for Risk Management and
+                  Actuarial Science</span
+                >
+                <span>2024</span>
+              </li>
+              <li>
+                <span
+                  >Second Prize (University-level), "Shanghai Insurance Cup"
+                  Risk Management and Insurance Innovation Competition</span
+                >
+                <span>2024</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- CERTIFICATES & SKILLS -->
+          <div class="resume-section">
+            <h2>Certificates & Skills</h2>
+            <ul class="honors-list">
+              <li>
+                <span>Passed Chartered Financial Analyst (CFA) Level I Exam</span>
+                <span>04/2025</span>
+              </li>
+              <li>
+                <span>Passed SOA Exam P (Probability)</span>
+                <span>03/2025</span>
+              </li>
+              <li>
+                <span>Passed SOA Exam FM (Financial Mathematics)</span>
+                <span>12/2025</span>
+              </li>
+            </ul>
+            <p class="skills-line" style="margin-top: 10px">
+              <strong>Proficient in:</strong> Python, R, and Excel
+            </p>
           </div>
         </div>
       </div>
